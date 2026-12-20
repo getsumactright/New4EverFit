@@ -1,6 +1,6 @@
 # Product direction — September 2026
 
-Personal coaching for everyday clients, led by Paul Urciaga and Merle Urciaga. Primary action: Request a consultation.
+Personal coaching for everyday clients, led by Paul Urciaga and Marley Urciaga. Primary action: Request a consultation.
 
 Services: in-person training, mobile training, online coaching, posing coaching. Current local areas: Sacramento, California and Maui, Hawaii; availability is flexible and must be confirmed.
 

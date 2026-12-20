@@ -1,6 +1,6 @@
 # 4Ever Fit — consultation redesign
 
-Review build for Paul and Merle Urciaga. Astro static site in `site/`.
+Review build for Paul and Marley Urciaga. Astro static site in `site/`.
 
 ## Local development
 
