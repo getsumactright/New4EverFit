@@ -1,7 +1,7 @@
 name: Deploy website to GitHub Pages
 on:
   push:
-    branches: [codex/coaching-redesign]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,8 +28,6 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
-        env:
-          GITHUB_PAGES: "true"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

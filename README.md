@@ -8,7 +8,7 @@ Use Node 22.12 or newer. From `site/`, run `npm ci`, then `npm run dev`. Run `np
 
 ## Review status
 
-The redesign is on `codex/coaching-redesign`. Pushing this branch does not configure GitHub Pages. Existing Netlify configuration is retained; no hosting migration is included.
+Live at https://4everfit.lifestyle. Every push to `main` builds and deploys the site to GitHub Pages (`.github/workflows/deploy-pages.yml`); the domain's DNS is at GoDaddy. The previous September site is kept on the `archive/september-main` branch.
 
 The consultation form is deliberately in preview mode and sends nothing. It validates input, shows a summary, and offers an optional email draft. The temporary contact is hello@wecanbuildthat.org. Replace it before deployment. No booking provider is connected.
 
