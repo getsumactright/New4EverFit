@@ -19,20 +19,18 @@ if(form){
   try{
    if(endpoint){
     const response=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw new Error('delivery');
+    const reply=await response.json().catch(()=>null);
+    if(!response.ok||!reply?.ok)throw new Error('delivery');
    }
    document.getElementById('result-heading')!.textContent=endpoint?'Your request is in.':'Your request, ready to review.';
-   document.getElementById('result-message')!.textContent=endpoint?'Thank you for getting in touch. We’ll reply by email to discuss your consultation.':'This is a preview only. Nothing has been sent or saved. You can edit your details or open an email draft to the testing address.';
+   document.getElementById('result-message')!.textContent=endpoint?'Thank you for getting in touch. We’ll reply by email to discuss your consultation.':'This is a preview only. Nothing has been sent or saved. You can edit your details.';
    const summary=document.getElementById('request-summary')!;
    summary.replaceChildren();
    const fields=[['Name','name'],['Email','email'],['Coaching','service'],['Location','location'],['Goal','goal'],['Message','message']];
    for(const [title,key] of fields){const value=String(data.get(key)||'');if(!value)continue;const dt=document.createElement('dt');dt.textContent=title;const dd=document.createElement('dd');dd.textContent=value;summary.append(dt,dd);}
-   const draft=document.getElementById('email-draft') as HTMLAnchorElement;
-   draft.hidden=!!endpoint;
-   if(!endpoint){const body=fields.map(([title,key])=>`${title}: ${data.get(key)||'—'}`).join('\n');draft.href=`mailto:${form.dataset.email}?subject=${encodeURIComponent('4-Ever Fit consultation request — testing')}&body=${encodeURIComponent(body)}`;}
    form.hidden=true;result.hidden=false;result.focus();
   }catch{
-   error.textContent='Your request could not be confirmed. Your details are still here. Please try again or use the contact email in the footer.';error.hidden=false;
+   error.textContent='Your request could not be confirmed. Your details are still here. Please try again in a moment, or message Paul and Marley on Instagram.';error.hidden=false;
   }finally{submit.disabled=false;label.textContent=original;}
  });
  document.getElementById('edit-request')?.addEventListener('click',()=>{result.hidden=true;form.hidden=false;form.querySelector<HTMLInputElement>('input')?.focus();});

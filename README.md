@@ -10,9 +10,9 @@ Use Node 22.12 or newer. From `site/`, run `npm ci`, then `npm run dev`. Run `np
 
 Live at https://4everfit.lifestyle. Every push to `main` builds and deploys the site to GitHub Pages (`.github/workflows/deploy-pages.yml`); the domain's DNS is at GoDaddy. The previous September site is kept on the `archive/september-main` branch.
 
-The consultation form is deliberately in preview mode and sends nothing. It validates input, shows a summary, and offers an optional email draft. The temporary contact is hello@wecanbuildthat.org. Replace it before deployment. No booking provider is connected.
+The consultation form posts to Formspree. Set `formspreeId` in `site/src/config/business.ts`; while it is empty the form stays in preview mode and sends nothing. The receiving inbox is set in Formspree, not in this repo.
 
-Before launch: approve real trainer photography, final contact address, form provider and privacy policy. Configure PUBLIC_CONSULTATION_ENDPOINT, disable business.reviewMode, update the review-only privacy text, and remove the review noindex directive. Verify delivery end-to-end before publishing.
+Still to do: verify form delivery end-to-end, and remove the `noindex` directive in `site/src/layouts/Layout.astro` when the site should appear in search.
 
 ## Editing
 

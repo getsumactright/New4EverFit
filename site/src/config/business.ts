@@ -3,11 +3,13 @@ export const business = {
   name: '4-Ever Fit Lifestyle',
   trainers: ['Paul Urciaga', 'Marley Urciaga'],
   locations: ['Sacramento, California', 'Maui, Hawaii'],
-  email: 'hello@wecanbuildthat.org',
+  // Formspree form ID: the last part of https://formspree.io/f/<id>. The inbox that
+  // receives requests is set in Formspree. Empty keeps the form in preview mode.
+  formspreeId: 'mpprowgg',
   tiktok: 'https://www.tiktok.com/@4everfit90',
   instagram: 'https://www.instagram.com/pnbapaulandmarley4everfit/',
-  // Keep true until the client address, provider and privacy text are approved.
-  reviewMode: true,
+  // true shows the preview form that sends nothing.
+  reviewMode: false,
 };
 export const services = [
   {name: 'In-person training', tag: 'Your coach. Right there.', description: 'Build confidence with one-on-one attention, hands-on form guidance, and training shaped around your starting point.', detail: 'For everyday strength & fitness', number: '01'},
