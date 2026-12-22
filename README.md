@@ -12,7 +12,7 @@ Live at https://4everfit.lifestyle. Every push to `main` builds and deploys the 
 
 The consultation form posts to Formspree. Set `formspreeId` in `site/src/config/business.ts`; while it is empty the form stays in preview mode and sends nothing. The receiving inbox is set in Formspree, not in this repo.
 
-Still to do: verify form delivery end-to-end, and remove the `noindex` directive in `site/src/layouts/Layout.astro` when the site should appear in search.
+Form delivery was verified end-to-end on 2026-12-22, and the site is open to search engines.
 
 ## Editing
 
