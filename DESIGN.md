@@ -7,3 +7,5 @@ One responsive document supports phone, tablet and desktop. Consultation leads t
 Preserve the approved small silver intro with muted playback, skip, once-per-session behavior and reduced-motion handling. No surrounding shadow.
 
 Hero: client-supplied `4EverFitMain.jpg`, showing a coach guiding a client through a dumbbell exercise in the gym. Cropped to a 4:5 portrait composition and retouched with imagegen on 2026-10-22 to balance color and lighting and reduce excess ceiling space. Responsive WebP variants at 480, 800 and 1120 pixels wide plus a JPEG fallback; preserve the portrait frame on phone, tablet and desktop.
+
+Client results: before-and-after pairs at 4:5 beside a short quote, sides alternating, between "Real life. Real support." and the FAQs. Photos get cropping, color balance and background cleanup only; never alter anyone’s body. Text lives in `site/src/config/testimonials.ts`.

@@ -1,0 +1,29 @@
+---
+import {testimonials} from '../config/testimonials';
+const img=`${import.meta.env.BASE_URL}img/results/`;
+const sizes='(max-width:999px) 46vw, 24vw';
+---
+<section class="results section" id="results" aria-labelledby="results-heading">
+ <div class="section-heading"><h2 id="results-heading">Their work.<br/><span class="muted-word">Their results.</span></h2><p>Two clients, in their own words, on training with Paul.</p></div>
+ {testimonials.map(t=><article class="result">
+  <figure class="before-after">
+   {(['before','after'] as const).map(stage=><div>
+    <picture><source type="image/webp" srcset={`${img}${t.id}-${stage}-480.webp 480w, ${img}${t.id}-${stage}-800.webp 800w`} sizes={sizes}/><img src={`${img}${t.id}-${stage}-800.jpg`} alt={`${t.pose}, ${stage} coaching`} width="800" height="1000" loading="lazy" decoding="async"/></picture>
+    <span aria-hidden="true">{stage}</span>
+   </div>)}
+  </figure>
+  <div class="result-copy">
+   <blockquote>“{t.quote}”</blockquote>
+   <p class="result-client"><strong>{t.name || '4-Ever Fit client'}</strong>{t.coaching}</p>
+   <dl class="result-stats">
+    {([['Pounds',t.weight],['Body fat',t.bodyFat]] as const).map(([label,[from,to]])=><div><dt>{label}</dt><dd><span>{from}</span><i aria-hidden="true"></i><span class="sr-only"> to </span>{to}</dd></div>)}
+    <div><dt>Time</dt><dd>{t.time}</dd></div>
+   </dl>
+   <details class="result-story"><summary class="text-link">Read the full story</summary>
+    {t.story.map(p=><p>{p}</p>)}
+    {t.extraPhoto && <picture><source type="image/webp" srcset={`${img}${t.extraPhoto.file}-480.webp 480w, ${img}${t.extraPhoto.file}-800.webp 800w`} sizes="340px"/><img src={`${img}${t.extraPhoto.file}-800.jpg`} alt={t.extraPhoto.alt} width="800" height="798" loading="lazy" decoding="async"/></picture>}
+   </details>
+  </div>
+ </article>)}
+ <p class="results-note">Individual results vary.</p>
+</section>
