@@ -5,23 +5,44 @@ export interface Testimonial {
   name: string;
   coaching: string;
   quote: string;
-  weight: [string, string];
-  bodyFat: [string, string];
-  time: string;
+  // Each stat is a single value or a [from, to] pair.
+  stats: [label: string, value: string | [string, string]][];
   pose: string;
+  // Three tall photos instead of the usual before-and-after pair.
+  photos?: { file: string; alt: string; label: string }[];
   extraPhoto?: { file: string; alt: string };
   story: string[];
 }
 
 export const testimonials: Testimonial[] = [
   {
+    id: 'client3',
+    name: 'Melinda',
+    coaching: 'INBA Competitor, Overall Winner',
+    quote: 'Marley took me to a level I never knew was possible.',
+    stats: [['First competed', 'Age 50'], ['Overall titles', '2'], ['1st places', '5']],
+    pose: 'Melinda',
+    photos: [
+      { file: 'client3-before', alt: 'Melinda before coaching', label: 'before' },
+      { file: 'client3-stage', alt: 'Melinda on stage in a competition bikini and winner’s crown', label: 'after' },
+      { file: 'client3-fitness', alt: 'Melinda flexing on stage in a boxing glove and stars-and-stripes shorts', label: '' },
+    ],
+    story: [
+  "I came to Marley with a simple goal: to get back in shape after an extended illness. I had always been physically fit, but the illness left me out of shape and eager to rebuild my strength and work out regularly again. Marley took me to a level I never knew was possible. Working with her was truly a life-changing journey.",
+  "Marley’s knowledge of fitness and healthy living is extensive, and she is warm and personable. She designed a program tailored specifically to me, including workouts and macros, and adjusted it as my body responded. She watched my form closely to make sure I performed every exercise correctly. Whatever your goal, whether to tone up, lose weight, or build muscle, Marley knows how to get you there. I have watched her do it again and again: if you stay disciplined and follow her instructions, your body will look the way you want it to.",
+  "Competing was never part of my plan. It had never even crossed my mind, and I hesitated at first. But with Marley’s belief in me, and knowing she would be by my side, I took the leap. At age 50, I stepped onto the stage for the first time. Over the next two years, I competed in five INBA (International Natural Bodybuilding Association) competitions, including the Pinnacle Natural Olympia, against national and international competitors, many of them years younger than me. I earned two Overall titles, five 1st-place finishes, one 2nd, and two 3rd-place finishes.",
+  "I give Marley the credit for those results, and her posing coaching was a major reason for them. Her sessions were one-on-one and she was meticulous about every movement. She chose the poses that would make the biggest impact for me, taught me to walk and carry myself with confidence, and recorded me so we could review the video together and refine every detail. Not everyone is naturally graceful, but Marley knows exactly how to teach it. She is a perfectionist, and it showed. I walked into every competition feeling confident.",
+  "Competition days are where Marley and her husband, Paul, shine as a team. They checked my condition to be sure I was in peak competitive shape. Marley also went with me to have each of my competition bikinis custom made, and she was backstage with me whenever possible for a final look before I walked on stage. Marley was beside me every step of the way as my trainer, posing and walking coach, wardrobe advisor, and backstage coach.",
+  "A competition champion many times over, Marley brings her own experience to every client. She loves what she does, and it shows. I would not trust anyone else as my trainer and posing coach.",
+  "As gratifying as the wins were, what I treasure most are the friendships, the camaraderie, the positive energy, and the memories I would never have made without her. Marley is kind-hearted, gifted, and has become a dear friend. I am forever grateful."
+],
+  },
+  {
     id: 'client1',
     name: '',
     coaching: 'In-person, then online coaching',
     quote: 'He genuinely wants to see you succeed and gives you the tools to do so.',
-    weight: ['158', '122'],
-    bodyFat: ['25.8%', '18.6%'],
-    time: '4 months',
+    stats: [['Pounds', ['158', '122']], ['Body fat', ['25.8%', '18.6%']], ['Time', '4 months']],
     pose: 'Client flexing both arms',
     story: [
   "I began training with Paul Urciaga of 4-Ever Fit Team in January 2021. In just four months, I went from 158 pounds at 25.8% body fat to 122 pounds at 18.6% body fat. Yes, only FOUR months!",
@@ -36,9 +57,7 @@ export const testimonials: Testimonial[] = [
     name: '',
     coaching: 'Online coaching, seven years',
     quote: 'He equipped me with the knowledge and tools to make fitness a sustainable part of my lifestyle.',
-    weight: ['260', '205'],
-    bodyFat: ['25%', '12%'],
-    time: 'First 8 months',
+    stats: [['Pounds', ['260', '205']], ['Body fat', ['25%', '12%']], ['Time', 'First 8 months']],
     pose: 'Client standing shirtless',
     extraPhoto: { file: 'client2-back', alt: 'The client’s back after coaching' },
     story: [

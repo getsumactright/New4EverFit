@@ -39,6 +39,7 @@
 /* Client results: before-and-after photos beside a short quote. */
 .results{border-bottom:1px solid var(--line)}.result{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:center}.result+.result{margin-top:88px}.result:nth-of-type(even){grid-template-columns:1fr 1.1fr}.result:nth-of-type(even) .before-after{order:2}.result:has(.result-story[open]){align-items:start}
 .before-after{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:3px;overflow:hidden}.before-after>div{position:relative}.before-after img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.before-after span{position:absolute;inset:auto 0 0;padding:44px 16px 10px;font-family:var(--font-display);font-size:24px;line-height:1.2;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.before-after.trio{grid-template-columns:repeat(3,1fr)}.before-after.trio img{aspect-ratio:8/15}
 .result-copy{display:grid;gap:26px}.result blockquote{margin:0;font-size:22px;line-height:1.5;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}.result-client{font-size:13px}.result-client strong{display:block;color:var(--ink);font-weight:500;font-size:16px}
 .result-stats{display:flex;flex-wrap:wrap;gap:18px clamp(20px,2.6vw,40px);margin:0}.result-stats dt{font-size:13px;color:var(--muted)}.result-stats dd{margin:0;font-family:var(--font-display);font-size:clamp(30px,2.8vw,40px);line-height:1.1;display:flex;align-items:center;gap:10px;white-space:nowrap}.result-stats dd>span:first-child{color:#6a7165}.result-stats i{width:18px;height:1px;background:currentColor}
 .result-story summary{list-style:none;cursor:pointer;width:fit-content}.result-story summary::-webkit-details-marker{display:none}.result-story summary:after{content:'+';font-size:18px;line-height:1;width:12px;text-align:center}.result-story[open] summary:after{content:'−'}.result-story summary:active{opacity:.6}.result-story p{margin-top:18px;max-width:65ch}.result-story img{width:min(100%,340px);height:auto;border-radius:3px;margin-top:24px}.results-note{font-size:13px;margin-top:32px}
@@ -46,3 +47,4 @@
 @media(max-width:639px){.result blockquote{font-size:19px}.result-stats{gap:16px 0;justify-content:space-between}.result-stats dd{font-size:26px;gap:6px}.result-stats i{width:9px}}
 @media(max-width:359px){.result-stats{gap:14px 24px;justify-content:flex-start}}
 @media(min-width:1000px){.result:has(.result-story[open]) .before-after{position:sticky;top:120px}}
+@media(max-width:639px){.before-after.trio span{padding-inline:10px;font-size:20px}}
