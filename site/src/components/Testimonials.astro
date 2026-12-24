@@ -1,5 +1,6 @@
 ---
 import {testimonials} from '../config/testimonials';
+import ResultsGallery from './ResultsGallery.astro';
 const img=`${import.meta.env.BASE_URL}img/results/`;
 const sizes='(max-width:999px) 46vw, 24vw';
 ---
@@ -29,5 +30,6 @@ const sizes='(max-width:999px) 46vw, 24vw';
    </details>
   </div>
  </article>)}
+ <ResultsGallery />
  <p class="results-note">Individual results vary.</p>
 </section>

@@ -1,0 +1,60 @@
+---
+import Arrow from './Arrow.astro';
+// Photo pairs live in public/img/gallery as g<n>-before / g<n>-after. Raise `count` when adding a pair.
+const count=4;
+const clients=Array.from({length:count},(_,i)=>i+1);
+const img=`${import.meta.env.BASE_URL}img/gallery/`;
+const sizes='(max-width:999px) 48vw, 36vw';
+---
+<p class="gallery-open-row"><button class="text-link gallery-open" type="button" aria-haspopup="dialog">See more Before &amp; After Results <Arrow /></button></p>
+<dialog class="gallery" aria-labelledby="gallery-title">
+ <div class="gallery-head"><h2 id="gallery-title">Before &amp; After</h2><button class="gallery-close" type="button" aria-label="Close results"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+ <div class="gallery-stage">
+  <button class="gallery-nav gallery-prev" type="button" aria-label="Previous client"><Arrow /></button>
+  <div class="gallery-track">
+   {clients.map(n=><div class="gallery-slide" role="group" aria-label={`Client ${n} of ${count}`}><div class="gallery-pair">
+    {['before','after'].map(stage=><div class="gallery-photo"><picture><source type="image/webp" srcset={`${img}g${n}-${stage}-480.webp 480w, ${img}g${n}-${stage}-840.webp 840w`} sizes={sizes}/><img src={`${img}g${n}-${stage}-840.jpg`} alt={`Client ${n} ${stage} coaching`} width="840" height="1400" loading="lazy" decoding="async"/></picture><span aria-hidden="true">{stage}</span></div>)}
+   </div></div>)}
+  </div>
+  <button class="gallery-nav gallery-next" type="button" aria-label="Next client"><Arrow /></button>
+ </div>
+ <div class="gallery-foot">
+  <button class="gallery-nav gallery-prev" type="button" aria-label="Previous client"><Arrow /></button>
+  <span class="gallery-count" aria-live="polite"></span>
+  <div class="gallery-thumbs">{clients.map(n=><button class="gallery-thumb" type="button" aria-label={`Show client ${n}`}><img src={`${img}g${n}-after-480.webp`} alt="" width="480" height="800" loading="lazy" decoding="async"/></button>)}</div>
+  <button class="gallery-nav gallery-next" type="button" aria-label="Next client"><Arrow /></button>
+  <p class="gallery-note">Individual results vary.</p>
+ </div>
+</dialog>
+<script>
+const dialog=document.querySelector<HTMLDialogElement>('.gallery')!;
+const track=dialog.querySelector<HTMLElement>('.gallery-track')!;
+const slides=[...track.children] as HTMLElement[];
+const all=<T extends HTMLElement>(selector:string)=>[...dialog.querySelectorAll<T>(selector)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,settling=0,timer:ReturnType<typeof setTimeout>;
+const paint=()=>{
+  all('.gallery-count').forEach(el=>{el.textContent=`${index+1} of ${slides.length}`;});
+  all<HTMLButtonElement>('.gallery-prev').forEach(b=>{b.disabled=index===0;});
+  all<HTMLButtonElement>('.gallery-next').forEach(b=>{b.disabled=index===slides.length-1;});
+  all('.gallery-thumb').forEach((b,n)=>b.setAttribute('aria-current',String(n===index)));
+};
+const go=(n:number,instant=false)=>{
+  settling=Date.now()+900;
+  index=Math.max(0,Math.min(slides.length-1,n));
+  track.scrollTo({left:index*track.clientWidth,behavior:instant||calm.matches?'instant':'smooth'});
+  paint();
+};
+// Swiping scrolls the track directly; read the client back once it stops.
+track.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(Date.now()<settling)return;index=Math.round(track.scrollLeft/track.clientWidth);paint();},90);},{passive:true});
+track.addEventListener('pointerdown',()=>{settling=0;},{passive:true});
+document.querySelector('.gallery-open')?.addEventListener('click',()=>{dialog.showModal();document.documentElement.style.overflow='hidden';go(0,true);});
+dialog.addEventListener('close',()=>{document.documentElement.style.overflow='';});
+dialog.querySelector('.gallery-close')?.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('keydown',e=>{const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(step){e.preventDefault();go(index+step);}});
+all('.gallery-prev').forEach(b=>b.addEventListener('click',()=>go(index-1)));
+all('.gallery-next').forEach(b=>b.addEventListener('click',()=>go(index+1)));
+all('.gallery-thumb').forEach((b,n)=>b.addEventListener('click',()=>go(n)));
+addEventListener('resize',()=>{if(dialog.open)go(index,true);});
+paint();
+</script>
