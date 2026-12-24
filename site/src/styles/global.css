@@ -58,3 +58,5 @@
 @media(max-width:639px){.gallery-photo span{font-size:22px;padding-inline:12px}}
 @media(max-height:520px){.gallery-head{padding-block:4px}.gallery-foot{padding-block:8px}.gallery-thumb{height:44px;width:44px}}
 @media(prefers-reduced-motion:reduce){.gallery[open]{animation:none}}
+/* Testimonials intro sits under its heading at every width. */
+.results .section-heading{display:block}.results .section-heading>p{max-width:none;margin-top:22px}
