@@ -8,5 +8,5 @@ const base=import.meta.env.BASE_URL;
  <div class="footer-bottom"><span>© {new Date().getFullYear()} {business.name}. All rights reserved.</span><div class="builder-credit"><span>They build strength. We build websites.</span><a href="https://wecanbuildthat.org" target="_blank" rel="noopener noreferrer">We Can Build That <span aria-hidden="true">↗</span></a></div><a href={`${base}privacy/`}>Privacy</a><button id="replay-intro" type="button">Replay intro</button></div>
 </footer>
 <script>
-document.getElementById('replay-intro')?.addEventListener('click',()=>{try{sessionStorage.removeItem('4everfit-intro-seen');}catch{}location.hash='top';location.reload();});
+document.getElementById('replay-intro')?.addEventListener('click',()=>{try{localStorage.removeItem('4everfit-intro-seen');}catch{}location.hash='top';location.reload();});
 </script>

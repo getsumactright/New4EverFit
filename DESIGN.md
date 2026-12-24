@@ -4,7 +4,7 @@ Off-white paper (#f4f4f1), graphite ink (#242623), muted neutral (#60635d), and 
 
 One responsive document supports phone, tablet and desktop. Consultation leads the hierarchy. Trainer credentials support an approachable message; posing remains a specialty rather than the main audience.
 
-Preserve the approved small silver intro with muted playback, skip, once-per-session behavior and reduced-motion handling. No surrounding shadow.
+Preserve the approved small silver intro with muted playback, skip, first-visit-only behavior (localStorage) and reduced-motion handling. No surrounding shadow.
 
 Hero: client-supplied `4EverFitMain.jpg`, showing a coach guiding a client through a dumbbell exercise in the gym. Cropped to a 4:5 portrait composition and retouched with imagegen on 2026-10-22 to balance color and lighting and reduce excess ceiling space. Responsive WebP variants at 480, 800 and 1120 pixels wide plus a JPEG fallback; preserve the portrait frame on phone, tablet and desktop.
 

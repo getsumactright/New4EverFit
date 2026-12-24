@@ -11,7 +11,8 @@ const video = document.getElementById('intro-video') as HTMLVideoElement;
 const skip = document.getElementById('intro-skip');
 const key = '4everfit-intro-seen';
 let seen = false;
-try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+// localStorage, so returning visitors skip the intro on later visits too.
+try { seen = localStorage.getItem(key) === '1'; } catch {}
 if (overlay && video && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const page = document.getElementById('page-shell');
   let done = false;
@@ -28,9 +29,9 @@ if (overlay && video && !seen && !matchMedia('(prefers-reduced-motion: reduce)')
     page?.removeAttribute('inert');
     document.body.style.overflow = '';
     if (document.activeElement === skip) document.getElementById('main')?.focus({preventScroll:true});
-    try { sessionStorage.setItem(key, '1'); } catch {}
     setTimeout(() => overlay.remove(), 650);
   };
+  try { localStorage.setItem(key, '1'); } catch {}
   overlay.hidden = false;
   page?.setAttribute('inert','');
   document.body.style.overflow = 'hidden';
